@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lemmit
+Comment=Reddit-style desktop client for lemmy.world
+Exec=lemmit
+Icon=lemmit
+Terminal=false
+Categories=Network;News;
+StartupWMClass=lemmit

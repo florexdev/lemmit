@@ -1,0 +1,12 @@
+{
+  "productName": "Lemmit",
+  "version": "1.0.0",
+  "identifier": "dev.florexdev.lemmit",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "title": "Lemmit", "width": 1280, "height": 820, "minWidth": 480, "minHeight": 600 }],
+    "security": { "csp": null }
+  },
+  "bundle": { "active": false, "icon": ["icons/32x32.png","icons/128x128.png","icons/icon.png"] }
+}

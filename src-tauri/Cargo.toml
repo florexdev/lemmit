@@ -1,0 +1,21 @@
+[package]
+name = "lemmit"
+version = "1.0.0"
+edition = "2021"
+description = "Reddit-style desktop client for lemmy.world"
+license = "MIT"
+repository = "https://github.com/florexdev/lemmit"
+authors = ["florexdev"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-http = "2"
+tauri-plugin-opener = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
