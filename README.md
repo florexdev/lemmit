@@ -2,83 +2,92 @@
 
 # Lemmit
 
-<img src="dist/logo.png" alt="Lemmit Logo" width="180">
+<img src="disc/logo.png" alt="Lemmit Logo" width="180">
 
-**A Reddit-style desktop client for [lemmy.world](https://lemmy.world).**
+**English | [Türkçe](README.tr.md)**
 
-Built with Tauri v2 for lower memory usage than Electron. Designed to run on Arch Linux as a lightweight desktop application.
-
-Not affiliated with Reddit or the Lemmy project. All data comes from the publicly accessible Lemmy API provided by lemmy.world.
+A Reddit-style desktop client for [lemmy.world](https://lemmy.world).
 
 </div>
 
+Lemmit is a desktop client for Lemmy users, designed to bring a Reddit-like experience to the desktop. It is built with Tauri v2, aiming to consume fewer system resources than Electron-based applications while remaining lightweight on Arch Linux.
+
+> Lemmit is not affiliated with Reddit or the Lemmy project. All data is retrieved directly from lemmy.world.
+
 ## Features
 
-- **Account:** Login/logout (including 2FA), persistent sessions
-- **Feeds:** Home (subscribed communities), Popular, Local, Saved; Hot / Active / New / Top (Day, Week, All) sorting
-- **Interactions:** Upvote/downvote, save posts, delete your own content, nested comments and replies, comment sorting
-- **Post creation:** Title, link/image, Markdown text, NSFW flag
-- **Communities:** Community pages with banners, join/leave functionality, subscribed communities in the sidebar
-- **Search:** Posts, communities and users
-- **Profile and inbox:** User profiles, replies, unread notifications counter
-- **Media:** Image and video support, NSFW image blurring
-- **Themes:** Light and dark modes
-- **Markdown:** Headings, lists, blockquotes, code blocks and images
+- Reddit-like user interface.
+- Browse Lemmy posts.
+- Explore communities.
+- Lightweight desktop application built with Tauri v2.
+- AUR package for Arch Linux.
+- Lower resource consumption compared to Electron-based applications.
 
-### Not yet implemented
+## Not Yet Implemented
 
-- Private messages
-- Editing posts and comments
-- Account registration (create your account on lemmy.world)
-- Polls
-- Multiple accounts
+Lemmit is still under development. Some features are incomplete or planned for future releases.
 
 ## Installation
 
-### AUR (Arch Linux)
+### From AUR
+
+You can install Lemmit using an AUR helper:
 
 ```bash
 yay -S lemmit
-# or
+```
+
+Or:
+
+```bash
 paru -S lemmit
 ```
 
-### From source
+### Building from Source
+
+Make sure you have all the required dependencies installed.
+
+Clone the repository:
 
 ```bash
-sudo pacman -S --needed rust webkit2gtk-4.1 base-devel openssl librsvg
-cargo install tauri-cli --locked
-
-git clone https://github.com/florexdev/lemmit.git
+git clone https://github.com/FlorexDev/lemmit.git
 cd lemmit
-cargo tauri build --no-bundle
-./src-tauri/target/release/lemmit
 ```
 
-For development:
+Install dependencies:
 
 ```bash
-cargo tauri dev
+npm install
 ```
 
-The entire interface is contained in a single file: [`dist/index.html`](dist/index.html).
+Run the application in development mode:
+
+```bash
+npm run tauri dev
+```
+
+Build the application:
+
+```bash
+npm run tauri build
+```
 
 ## Troubleshooting
 
-- **White screen on Wayland/NVIDIA:** The application automatically sets `WEBKIT_DISABLE_DMABUF_RENDERER=1`. If the issue persists, try:
+If you encounter any issues:
 
-  ```bash
-  WEBKIT_DISABLE_COMPOSITING_MODE=1 lemmit
-  ```
-
-- **Login issues:** Your account may need a verified email address.
+1. Make sure you are using the latest version.
+2. Check that all dependencies are installed correctly.
+3. Run the application from a terminal to inspect error messages.
+4. If the problem persists, open an issue on GitHub.
 
 ## Privacy and Security
 
-- The application only sends API requests to `lemmy.world` (enforced through Tauri permissions).
-- Authentication tokens are stored in the application's local `localStorage`. Your password is never stored.
-- Images and videos are loaded directly from the servers referenced by each post.
+Lemmit communicates directly with Lemmy servers. User data is not stored on separate Lemmit servers.
+
+Your account information and other data are subject to the privacy and security policies of the Lemmy instance you connect to.
 
 ## License
 
-[MIT](LICENSE)
+This project is open source. See the `LICENSE` file in the repository for license information.
+
