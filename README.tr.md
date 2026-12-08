@@ -3,6 +3,7 @@
 # Lemmit
 
 <img src="src-tauri/icons/icon.png" alt="Lemmit Logo" width="180">
+
 **[English](README.md) | Türkçe**
 
 [lemmy.world](https://lemmy.world) için Reddit benzeri bir masaüstü istemcisi.
