@@ -2,7 +2,7 @@
 
 # Lemmit
 
-<img src="disc/logo.png" alt="Lemmit Logo" width="180">
+<img src="dist/logo.png" alt="Lemmit Logo" width="180">
 
 **[English](README.md) | Türkçe**
 
