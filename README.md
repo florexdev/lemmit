@@ -1,32 +1,49 @@
+ <div align="center">
+
 # Lemmit
 
-[lemmy.world](https://lemmy.world) için **Reddit görünümlü masaüstü istemcisi**. Tauri v2 ile yazıldı; Electron'a göre çok daha az RAM harcar ve Arch Linux'ta tek bir küçük ikili dosya olarak çalışır.
+<img src="disc/logo.png" alt="Lemmit Logo" width="180">
 
-> Reddit veya Lemmy projesiyle bağlantılı değildir. Tüm veri, lemmy.world'ün herkese açık Lemmy API'sinden gelir.
+**A Reddit-style desktop client for [lemmy.world](https://lemmy.world).**
 
-## Özellikler
+Built with Tauri v2 for lower memory usage than Electron. Designed to run on Arch Linux as a lightweight desktop application.
 
-- **Hesap:** giriş/çıkış (2FA dahil), oturum hatırlanır
-- **Akışlar:** Ana sayfa (katıldıkların), Popüler, Yerel, Kaydedilenler; Hot / Aktif / Yeni / Top (Gün, Hafta, Tümü) sıralaması
-- **Etkileşim:** oy verme, kaydetme, kendi içeriğini silme, iç içe yorum yazma/yanıtlama, yorum sıralaması
-- **Gönderi oluşturma:** başlık, bağlantı/resim, Markdown metin, NSFW işareti
-- **Topluluklar:** banner'lı topluluk sayfaları, katıl/ayrıl, sol menüde topluluklarım
-- **Arama:** gönderiler, topluluklar ve kullanıcılar
-- **Profil ve gelen kutusu:** kullanıcı sayfaları, yanıtlar, okunmamış sayacı
-- **Medya:** resim ve video gösterimi, NSFW görsellerde bulanıklık
-- Açık/koyu tema, Markdown (başlık, liste, alıntı, kod, resim)
+Not affiliated with Reddit or the Lemmy project. All data comes from the publicly accessible Lemmy API provided by lemmy.world.
 
-Henüz yok: özel mesajlar, gönderi/yorum düzenleme, kayıt olma (hesabı lemmy.world'den aç), anket, çoklu hesap.
+</div>
 
-## Kurulum
+## Features
+
+- **Account:** Login/logout (including 2FA), persistent sessions
+- **Feeds:** Home (subscribed communities), Popular, Local, Saved; Hot / Active / New / Top (Day, Week, All) sorting
+- **Interactions:** Upvote/downvote, save posts, delete your own content, nested comments and replies, comment sorting
+- **Post creation:** Title, link/image, Markdown text, NSFW flag
+- **Communities:** Community pages with banners, join/leave functionality, subscribed communities in the sidebar
+- **Search:** Posts, communities and users
+- **Profile and inbox:** User profiles, replies, unread notifications counter
+- **Media:** Image and video support, NSFW image blurring
+- **Themes:** Light and dark modes
+- **Markdown:** Headings, lists, blockquotes, code blocks and images
+
+### Not yet implemented
+
+- Private messages
+- Editing posts and comments
+- Account registration (create your account on lemmy.world)
+- Polls
+- Multiple accounts
+
+## Installation
 
 ### AUR (Arch Linux)
 
 ```bash
-yay -S lemmit        # veya paru -S lemmit
+yay -S lemmit
+# or
+paru -S lemmit
 ```
 
-### Kaynaktan
+### From source
 
 ```bash
 sudo pacman -S --needed rust webkit2gtk-4.1 base-devel openssl librsvg
@@ -38,19 +55,30 @@ cargo tauri build --no-bundle
 ./src-tauri/target/release/lemmit
 ```
 
-Geliştirme için `cargo tauri dev` yeterli; arayüz tek dosya: [`dist/index.html`](dist/index.html).
+For development:
 
-## Sorun giderme
+```bash
+cargo tauri dev
+```
 
-- **Wayland/NVIDIA'da beyaz ekran:** uygulama `WEBKIT_DISABLE_DMABUF_RENDERER=1` ayarını kendisi yapar. Yine de olursa `WEBKIT_DISABLE_COMPOSITING_MODE=1 lemmit` dene.
-- **Giriş yapılamıyor:** hesabının e-postasının doğrulanmış olması gerekebilir.
+The entire interface is contained in a single file: [`dist/index.html`](dist/index.html).
 
-## Gizlilik ve güvenlik
+## Troubleshooting
 
-- Uygulama yalnızca `lemmy.world` adresine API isteği gönderir (Tauri izin listesi).
-- Giriş jetonu, uygulamanın yerel `localStorage` alanında saklanır; şifren saklanmaz.
-- Resimler ve videolar, gönderinin işaret ettiği sunuculardan doğrudan yüklenir.
+- **White screen on Wayland/NVIDIA:** The application automatically sets `WEBKIT_DISABLE_DMABUF_RENDERER=1`. If the issue persists, try:
 
-## Lisans
+  ```bash
+  WEBKIT_DISABLE_COMPOSITING_MODE=1 lemmit
+  ```
+
+- **Login issues:** Your account may need a verified email address.
+
+## Privacy and Security
+
+- The application only sends API requests to `lemmy.world` (enforced through Tauri permissions).
+- Authentication tokens are stored in the application's local `localStorage`. Your password is never stored.
+- Images and videos are loaded directly from the servers referenced by each post.
+
+## License
 
 [MIT](LICENSE)
